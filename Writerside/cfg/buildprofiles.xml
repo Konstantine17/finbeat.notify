@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE buildprofiles SYSTEM "https://resources.jetbrains.com/writerside/1.0/build-profiles.dtd">
+<buildprofiles xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/build-profiles.xsd"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <build-profile instance="fn">
+        <variables>
+            <link-color>#74b6e5</link-color>
+            <primary-color>#3389C9</primary-color>
+            <content-max-width>1440</content-max-width>
+        </variables>
+        <footer>
+            <copyright>`FinBeat` © 2025</copyright>
+        </footer>
+    </build-profile>
+    
+    <shortcuts>
+        <src>keymap.xml</src>
+        <layout name="Windows" display-name="Windows"/>
+        <layout name="macOS" display-name="macOS"/>
+        <layout name="GNOME" display-name="Linux"/>
+    </shortcuts>
+    
+</buildprofiles>

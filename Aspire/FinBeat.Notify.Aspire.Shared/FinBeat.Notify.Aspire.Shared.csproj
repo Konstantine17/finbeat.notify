@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Sdk Name="Aspire.AppHost.Sdk" Version="9.4.2"/>
+    <PropertyGroup>
+        <IsAspireHost>true</IsAspireHost>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Dutchskull.Aspire.PolyRepo" />
+        <PackageReference Include="Keycloak.AuthServices.Aspire.Hosting"/>
+        <PackageReference Include="Aspire.Hosting.AppHost"/>
+        <PackageReference Include="Aspire.Hosting.PostgreSQL"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Src\FinBeat.Notify.Infrastructure.Messaging.ETL\FinBeat.Notify.Infrastructure.Messaging.ETL.csproj" />
+        <ProjectReference Include="..\..\Src\FinBeat.Notify.Persistence.MigrationService\FinBeat.Notify.Persistence.MigrationService.csproj"/>
+        <ProjectReference Include="..\..\Src\FinBeat.Notify.Presentation.Api\FinBeat.Notify.Presentation.Api.csproj"/>
+    </ItemGroup>
+
+</Project>

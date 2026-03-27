@@ -1,0 +1,140 @@
+get-vault-secret:
+  enabled: true
+  vaultAddress: ${VAULT_ADDR}
+  vaultUsername: ${VAULT_LOGIN_DEV}
+  vaultPassword: ${VAULT_PASSWORD_DEV}
+  vaultSecrets:
+    - name: "${CI_PROJECT_NAME_SLUG}-app-secrets"
+      secretEngine: ${CI_PROJECT_ROOT_NAMESPACE}
+      refreshInterval: 24h
+      decodingStrategy: None 
+      secrets:
+# формат KEY:VALUE, VALUE - значение секрета из vault
+        TEST_ENV: notify/dev:test
+        ConnectionStrings__NotifyDb: notify/dev:ConnectionStrings__NotifyDb
+        ConnectionStrings__KafkaMessaging: notify/dev:ConnectionString__KafkaMessaging
+
+        
+
+#
+imageCredentials:
+  registry: ${CI_REGISTRY}
+  username: ${CI_DEPLOY_USER}
+  password: ${CI_DEPLOY_PASSWORD}
+
+apps:
+  ${CI_PROJECT_NAME_SLUG}:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    initContainers:
+      migrations:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-migration:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        livenessProbe: {}
+        readinessProbe: {}
+        extraEnv:
+          secretNames:
+            - "${CI_PROJECT_NAME_SLUG}-app-secrets"
+    containers:
+      api:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+#          httpGet:
+#            path: /health/healthcheck
+#            port: 80
+          initialDelaySeconds: 5
+          timeoutSeconds: 7
+          periodSeconds: 10
+          failureThreshold: 3
+          successThreshold: 1
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+#          httpGet:
+#            path: /health/healthcheck
+#            port: 80
+          initialDelaySeconds: 5
+          timeoutSeconds: 7
+          periodSeconds: 10
+          failureThreshold: 3
+          successThreshold: 1
+        extraEnv:
+          secretNames:
+            - "${CI_PROJECT_NAME_SLUG}-app-secrets"
+#        extraConfigs:
+#          fromSecrets:
+#          - secretName: ${CI_PROJECT_NAME_SLUG}-app-secrets
+#            mountDir: /app/
+#            keys:
+#              - appsettings.json
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+
+
+configMaps:
+## should match to deployment name
+  ${CI_PROJECT_NAME_SLUG}:
+    envs:
+      env: "dev"
+      #Keycloak__Audience: "finbeat-notify"
+      #Keycloak__AuthServerUrl: "https://keycloak-lms-dev.htz-k8s.2pp.dev"
+      #Keycloak__Realm: "ExternalServices"
+      #Keycloak__VerifyTokenAudience: "False"
+#      APPSETTINGS: /app/appsettings.json
+#    exportEnvFile:
+#      exportFilePath: .config/.env.dev.yaml
+#    exportConfigFile:
+#      - exportFilePath: .config/application.json
+#        mountFilePath: app/application.json
+#      - exportFilePath: .config/application1.json
+#        mountFilePath: app/application1.json
+
+services:
+## should match to deployment name
+  - appName: ${CI_PROJECT_NAME_SLUG}
+    type: ClusterIP
+    ports:
+# as native service description
+      - port: 8080
+        targetPort: 8080
+        protocol: TCP
+        name: web1
+
+
+ingresses:
+  ${CI_PROJECT_NAME_SLUG}:
+    enabled: true
+    tls:
+      enabled: true
+    className: "nginx"
+    url: ${CI_PROJECT_NAME_SLUG}.htz-k8s.2pp.dev
+    path: /
+    pathType: Prefix
+    servicePort: 8080
+    serviceType: ClusterIP
+#serviceMonitors:
+#  ${CI_PROJECT_NAME_SLUG}:
+#    - portName: web1
+#      path: /metrics

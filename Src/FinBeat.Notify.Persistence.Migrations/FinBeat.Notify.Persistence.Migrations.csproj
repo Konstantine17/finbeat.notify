@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\FinBeat.Notify.Persistence\FinBeat.Notify.Persistence.csproj" />
+    </ItemGroup>
+
+</Project>

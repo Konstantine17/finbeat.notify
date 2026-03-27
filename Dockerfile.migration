@@ -1,0 +1,48 @@
+# Dockerfile для сервиса миграций базы данных
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Копируем файлы проекта для восстановления зависимостей
+COPY ["global.json", "./"]
+COPY ["Directory.Build.props", "./"]
+COPY ["Directory.Packages.props", "./"]
+COPY ["nuget.config", "./"]
+
+# Копируем файлы проектов миграций
+COPY ["Src/FinBeat.Notify.Persistence.MigrationService/FinBeat.Notify.Persistence.MigrationService.csproj", "Src/FinBeat.Notify.Persistence.MigrationService/"]
+COPY ["Src/FinBeat.Notify.Persistence/FinBeat.Notify.Persistence.csproj", "Src/FinBeat.Notify.Persistence/"]
+COPY ["Src/FinBeat.Notify.Persistence.Migrations/FinBeat.Notify.Persistence.Migrations.csproj", "Src/FinBeat.Notify.Persistence.Migrations/"]
+COPY ["Src/FinBeat.Notify.Domain/FinBeat.Notify.Domain.csproj", "Src/FinBeat.Notify.Domain/"]
+COPY ["Src/Directory.Build.props", "Src/"]
+
+# Восстанавливаем зависимости
+RUN dotnet restore "Src/FinBeat.Notify.Persistence.MigrationService/FinBeat.Notify.Persistence.MigrationService.csproj"
+
+# Копируем весь исходный код
+COPY . .
+
+# Собираем и публикуем приложение миграций
+WORKDIR "/src/Src/FinBeat.Notify.Persistence.MigrationService"
+RUN dotnet publish "FinBeat.Notify.Persistence.MigrationService.csproj" -c Release -o /app/publish
+
+# Используем официальный образ .NET 9.0 runtime
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+WORKDIR /app
+
+# Создаем пользователя без прав root для безопасности
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
+# Копируем опубликованное приложение
+COPY --from=build /app/publish .
+
+# Устанавливаем владельца файлов
+RUN chown -R appuser:appuser /app
+
+# Переключаемся на пользователя appuser
+USER appuser
+
+# Настраиваем переменные окружения
+ENV ASPNETCORE_ENVIRONMENT=Production
+
+# Указываем точку входа
+ENTRYPOINT ["dotnet", "FinBeat.Notify.Persistence.MigrationService.dll"]

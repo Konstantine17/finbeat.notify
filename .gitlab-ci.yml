@@ -1,0 +1,23 @@
+include:
+  - project: external-services/infrastructure/ci-template
+    ref: main
+    file: common.yml
+  - project: external-services/infrastructure/ci-template
+    ref: main
+    file: build.yml
+  - project: external-services/infrastructure/ci-template
+    ref: main
+    file: deploy.yml
+
+
+build_docker_migration:
+  extends: .build_docker
+  variables:
+    EXTRA_BUILD_IMAGE_SUFFIX: "-migration"
+    DOCKERFILE_PATH: Dockerfile.migration
+
+build_docker_etl:
+  extends: .build_docker
+  variables:
+    EXTRA_BUILD_IMAGE_SUFFIX: "-etl"
+    DOCKERFILE_PATH: Dockerfile.etl

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"/>
+        <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="EntityFrameworkCore.Exceptions.PostgreSQL"/>
+        <PackageReference Include="Riok.Mapperly"/>
+        <PackageReference Include="ZiggyCreatures.FusionCache"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\FinBeat.Notify.Domain\FinBeat.Notify.Domain.csproj" />
+        <ProjectReference Include="..\Utilities\Utilities.Db.EntityFrameworkCore.NpgSql\Utilities.Db.EntityFrameworkCore.NpgSql.csproj"/>
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Utilities\Utilities.Db.Abstractions\Utilities.Db.Abstractions.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Mediator.Abstractions"/>
+        <PackageReference Include="OneOf"/>
+        <PackageReference Include="OneOf.SourceGenerator"/>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc"/>
+    </ItemGroup>
+    
+    <ItemGroup>
+        <PackageReference Include="FinBeat.Notify.Events"/>
+    </ItemGroup>
+
+</Project>

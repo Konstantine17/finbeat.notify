@@ -1,0 +1,2627 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "FinBeat Notify API",
+    "description": "FinBeat Notify API provides endpoints for managing notification templates and sending notifications.",
+    "contact": {
+      "name": "Stanislav Zhukov",
+      "email": "Stanislav.Zhukov@finbeat.tech"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/history/email": {
+      "get": {
+        "tags": [
+          "Message History"
+        ],
+        "summary": "Get email history",
+        "operationId": "GetEmailHistory",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ToFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchEmailMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messaging/send/email/plain": {
+      "post": {
+        "tags": [
+          "Message Send"
+        ],
+        "summary": "Send a plain email message.",
+        "operationId": "sendEmailPlain",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlainEmailMessage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messaging/send/email/template": {
+      "post": {
+        "tags": [
+          "Message Send"
+        ],
+        "summary": "Send an email using a template.",
+        "operationId": "sendEmailTemplate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateEmailMessage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messaging/send/sms/template": {
+      "post": {
+        "tags": [
+          "Message Send"
+        ],
+        "summary": "Sends an SMS message using a template.",
+        "operationId": "sendSms",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messaging/send/push/template": {
+      "post": {
+        "tags": [
+          "Message Send"
+        ],
+        "summary": "Sends a push notification message.",
+        "operationId": "sendPush",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messaging/status/{messageId}": {
+      "get": {
+        "tags": [
+          "Message Status"
+        ],
+        "summary": "Retrieves the latest status of a message by its ID.",
+        "operationId": "getMessageStatusById",
+        "parameters": [
+          {
+            "name": "messageId",
+            "in": "path",
+            "description": "The ID of the message to retrieve the status for.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "972FA4CD-D1F7-4C03-ABAC-FA3FD7F2C530"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Message Status"
+        ],
+        "summary": "Sets the status of a message by its ID.",
+        "operationId": "setMessageStatusById",
+        "parameters": [
+          {
+            "name": "messageId",
+            "in": "path",
+            "description": "The ID of the message to set the status for.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "972FA4CD-D1F7-4C03-ABAC-FA3FD7F2C530"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/webhook/register": {
+      "post": {
+        "tags": [
+          "Status Webhooks"
+        ],
+        "summary": "Registers callback from external services.",
+        "description": "Registers a callback URL from an external service to receive notifications.",
+        "operationId": "externalCallbackRegister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/email": {
+      "get": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Retrieve paginated list of email templates.",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TemplateId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchTemplateEmailResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Create new email template.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateEmailCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateEmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/email/{id}": {
+      "get": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Retrieve email template by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the email template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateEmailResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Update existing email template.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the email template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTemplateEmail"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateEmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Delete email template by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the email template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/email/history": {
+      "get": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Get a list of email template history entries with optional filters.",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "OperationFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TemplateIdFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchTemplateEmailHistoryResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/email/history/{id}": {
+      "get": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Get specific email template history entry by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "History entry ID.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateEmailHistoryResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/email/history/{id}/rollback": {
+      "patch": {
+        "tags": [
+          "Templates Email"
+        ],
+        "summary": "Rollback template change by ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "History entry ID.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/push": {
+      "get": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Retrieve paginated list of push templates.",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TemplateId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchTemplatePushResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Create new push template.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplatePushCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePushResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/push/{id}": {
+      "get": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Retrieve push template by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the push template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePushResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Update existing push template.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the push template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTemplatePush"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePushResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Delete push template by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the push template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/push/history": {
+      "get": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Get a list of push template history entries with optional filters.",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "OperationFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TemplateIdFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchTemplatePushHistoryResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/push/history/{id}": {
+      "get": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Get specific push template history entry by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "History entry ID.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePushHistoryResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/push/history/{id}/rollback": {
+      "patch": {
+        "tags": [
+          "Templates Push"
+        ],
+        "summary": "Rollback template change by ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "History entry ID.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/sms": {
+      "get": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Retrieve paginated list of sms templates.",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TemplateId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchTemplateSmsResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Create new sms template.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateSmsCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateSmsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/sms/{id}": {
+      "get": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Retrieve sms template by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the sms template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateSmsResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Update existing sms template.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the sms template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTemplateSms"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateSmsResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Delete sms template by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the sms template.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "7D9EADA8-F7ED-48B8-B616-FD3E94878B1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/sms/history": {
+      "get": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Get a list of sms template history entries with optional filters.",
+        "parameters": [
+          {
+            "name": "FromFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "OperationFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "TemplateIdFilter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IncludeCount",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityBatchTemplateSmsHistoryResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/sms/history/{id}": {
+      "get": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Get specific sms template history entry by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "History entry ID.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateSmsHistoryResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/templates/sms/history/{id}/rollback": {
+      "patch": {
+        "tags": [
+          "Templates Sms"
+        ],
+        "summary": "Rollback template change by ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "History entry ID.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EmailMessage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "message": {
+            "type": "string"
+          },
+          "sendDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "isBodyHtml": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchEmailMessage": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailMessage"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchTemplateEmailHistoryResult": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplateEmailHistoryResult"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchTemplateEmailResult": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplateEmailResult"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchTemplatePushHistoryResult": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplatePushHistoryResult"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchTemplatePushResult": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplatePushResult"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchTemplateSmsHistoryResult": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplateSmsHistoryResult"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EntityBatchTemplateSmsResult": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplateSmsResult"
+            }
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allPageCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "allRecordsCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HttpValidationProblemDetails": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ProblemDetails"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "errors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        ]
+      },
+      "MessageType": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "NotifyStatus": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          -2,
+          -1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "PlainEmailMessage": {
+        "required": [
+          "body",
+          "from",
+          "subject",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Reference id, if applicable. This can be used to track the message in the sender's system.",
+            "nullable": true,
+            "example": "123"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the email.",
+            "example": "Welcome"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's email address.",
+            "example": "example@finbeat.tech"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient email address.",
+            "example": "mail@example.com"
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of BCC (Blind Carbon Copy) email addresses.",
+            "nullable": true,
+            "example": [
+              "mail1@example.com",
+              "mail2@example.com"
+            ]
+          },
+          "isBodyHtml": {
+            "type": "boolean",
+            "description": "Indicates whether the body of the email is in HTML format.",
+            "nullable": true
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the email message. This can be plain text or HTML depending on the IsBodyHtml property.",
+            "example": "Hello, welcome to our service!"
+          },
+          "attachments": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "byte"
+            },
+            "description": "A dictionary of attachments where the key is the file name and the value is the file content as a byte array.",
+            "nullable": true,
+            "example": {
+              "file.pdf": "aHR0cHM6Ly96c3ZAa29uY29yZC5kZXYgLSB0aGUgYmVzdCBjIyBkZXZlbG9wZXI="
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a plain email message to be sent."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": {}
+      },
+      "PublishResult": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "description": "The unique identifier of message.",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of a message publish operation."
+      },
+      "PushRequest": {
+        "required": [
+          "templateId",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Reference id, if applicable. This can be used to track the message in the sender's system.",
+            "nullable": true,
+            "example": "122"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the template.",
+            "example": "welcome"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient device token.",
+            "example": "DEVICE_TOKEN"
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "A dictionary of variables to be used in the email template.",
+            "example": {
+              "username": "JohnDoe"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to send a push notification."
+      },
+      "Request": {
+        "required": [
+          "callbackUrl",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "callbackUrl": {
+            "type": "string",
+            "description": "The URL to which the webhook will send notifications.",
+            "example": "https://service.finbeat.tech/api/notifyCallback"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the webhook subscription.",
+            "example": "Service's callback"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to create a webhook subscription."
+      },
+      "Response": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "description": "Unique identifier for the message.",
+            "format": "uuid",
+            "example": "B9AC3A06-A268-49D8-B27B-BEF0F750B4DE"
+          },
+          "reference": {
+            "type": "string",
+            "description": "Identifier in the caller system",
+            "nullable": true,
+            "example": "any-string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/NotifyStatus"
+          },
+          "messageType": {
+            "type": "string",
+            "description": "Type of the message, e.g., \"email\", \"sms\", etc.",
+            "example": "sms"
+          },
+          "statusDescription": {
+            "type": "string",
+            "description": "Human-readable description of the message status.",
+            "readOnly": true,
+            "example": "Delivered"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message if the status is Failed.",
+            "nullable": true
+          },
+          "statusTimestamp": {
+            "type": "string",
+            "description": "Timestamp when the status was last updated.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the response for a message status request."
+      },
+      "SetStatusRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/NotifyStatus"
+          },
+          "messageType": {
+            "$ref": "#/components/schemas/MessageType"
+          },
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SmsRequest": {
+        "required": [
+          "templateId",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Reference id, if applicable. This can be used to track the message in the sender's system.",
+            "nullable": true,
+            "example": "122"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the template.",
+            "example": "otp"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient phone number.",
+            "example": "+3812345678"
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "A dictionary of variables to be used in the email template.",
+            "example": {
+              "code": "12345"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a request to send an SMS message."
+      },
+      "TemplateEmailCreate": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the email template.",
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's email address.",
+            "example": "noreply@finbeat.tech"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the email.",
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the email message, which can contain HTML or plain text.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "isHtml": {
+            "type": "boolean",
+            "description": "Indicates whether the body of the email is in HTML format.",
+            "example": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Creating an email template message."
+      },
+      "TemplateEmailHistoryResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Identifier of the email history record.",
+            "format": "int64",
+            "example": 5
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the email template.",
+            "example": "otp"
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Unique identifier of the entity associated with the email.",
+            "format": "uuid",
+            "example": "1D500467-CAA1-43B7-8F00-138BFD52074B"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's email address.",
+            "example": "noreply@finbeat.tech"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the email.",
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the email.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "isHtml": {
+            "type": "boolean",
+            "description": "Indicates whether the email body is in HTML format.",
+            "example": false
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp of the template record.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Creation timestamp of the template record.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "description": "Deletion timestamp of the template record, if applicable.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "historyCreatedAt": {
+            "type": "string",
+            "description": "Creation timestamp of the email history record.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "operation": {
+            "type": "string",
+            "description": "Operation performed on the email history record (e.g., \"CREATE\", \"UPDATE\", \"DELETE\").",
+            "example": "CREATE"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of a template email history query."
+      },
+      "TemplateEmailMessage": {
+        "required": [
+          "templateId",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Reference id, if applicable. This can be used to track the message in the sender's system.",
+            "nullable": true,
+            "example": "123"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the template.",
+            "example": "welcome"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient email address.",
+            "example": "mail@example.com"
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of BCC (Blind Carbon Copy) email addresses.",
+            "nullable": true
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "A dictionary of variables to be used in the email template.",
+            "example": {
+              "username": "John Doe"
+            }
+          },
+          "attachments": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "byte"
+            },
+            "description": "A dictionary of attachments where the key is the file name and the value is the file content as a byte array.",
+            "nullable": true,
+            "example": {
+              "file.pdf": "aHR0cHM6Ly96c3ZAa29uY29yZC5kZXYgLSB0aGUgYmVzdCBjIyBkZXZlbG9wZXI="
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a template email message to be sent."
+      },
+      "TemplateEmailResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique key of the email template in database.",
+            "format": "uuid",
+            "example": "1D500467-CAA1-43B7-8F00-138BFD52074B"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the email template.",
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's email address.",
+            "example": "noreply@finbeat.tech"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the email.",
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the email message, which can contain HTML or plain text.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "isHtml": {
+            "type": "boolean",
+            "description": "Indicates whether the body of the email is in HTML format.",
+            "example": false
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation date and time of the email template.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Last update date and time of the email template.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of an email template operation."
+      },
+      "TemplatePushCreate": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the push template.",
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the push notification.",
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the push notification.",
+            "example": "Wellcome, {{UserName}}"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Creating a push template notification."
+      },
+      "TemplatePushHistoryResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Identifier of the push history record.",
+            "format": "int64",
+            "example": 5
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the push template.",
+            "example": "otp"
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Unique identifier of the entity associated with the push.",
+            "format": "uuid",
+            "example": "1D500467-CAA1-43B7-8F00-138BFD52074B"
+          },
+          "from": {
+            "type": "string",
+            "description": "",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the push notification.",
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the push notification.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp of the template record.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Creation timestamp of the template record.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "description": "Deletion timestamp of the template record, if applicable.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "historyCreatedAt": {
+            "type": "string",
+            "description": "Creation timestamp of the push history record.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "operation": {
+            "type": "string",
+            "description": "Operation performed on the push history record (e.g., \"CREATE\", \"UPDATE\", \"DELETE\").",
+            "example": "CREATE"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of a template push history query."
+      },
+      "TemplatePushResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique key of the push template in database.",
+            "format": "uuid",
+            "example": "1D500467-CAA1-43B7-8F00-138BFD52074B"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the push template.",
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the push.",
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the push notification.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation date and time of the push template.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Last update date and time of the push template.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of a push template operation."
+      },
+      "TemplateSmsCreate": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the sms template.",
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's identifier or number.",
+            "example": "FinBeat"
+          },
+          "text": {
+            "type": "string",
+            "description": "Body of the sms message.",
+            "example": "Wellcome, {{UserName}}"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Creating an sms template message."
+      },
+      "TemplateSmsHistoryResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Identifier of the sms history record.",
+            "format": "int64",
+            "example": 5
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the sms template.",
+            "example": "otp"
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Unique identifier of the entity associated with the sms.",
+            "format": "uuid",
+            "example": "1D500467-CAA1-43B7-8F00-138BFD52074B"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's sms identifier or name.",
+            "example": "FinBeat"
+          },
+          "text": {
+            "type": "string",
+            "description": "Body of the sms.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp of the template record.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Creation timestamp of the template record.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "description": "Deletion timestamp of the template record, if applicable.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "historyCreatedAt": {
+            "type": "string",
+            "description": "Creation timestamp of the sms history record.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "operation": {
+            "type": "string",
+            "description": "Operation performed on the sms history record (e.g., \"CREATE\", \"UPDATE\", \"DELETE\").",
+            "example": "CREATE"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of a template sms history query."
+      },
+      "TemplateSmsResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique key of the sms template in database.",
+            "format": "uuid",
+            "example": "1D500467-CAA1-43B7-8F00-138BFD52074B"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the sms template.",
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's sms identifier or number.",
+            "nullable": true,
+            "example": "FinBeat"
+          },
+          "text": {
+            "type": "string",
+            "description": "Body of the sms message.",
+            "example": "Wellcome, {{UserName}}"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation date and time of the sms template.",
+            "format": "date-time",
+            "example": "2025-07-08T12:11:08.417Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Last update date and time of the sms template.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents the result of an sms template operation."
+      },
+      "UpdateTemplateEmail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique key of the email template in database.",
+            "format": "uuid",
+            "example": "3372BB82-7F0A-4DA8-B0C6-9AA05763C91A"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the email template.",
+            "nullable": true,
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's email address.",
+            "nullable": true,
+            "example": "noreply@finbeat.tech"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject of the email.",
+            "nullable": true,
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the email message, which can contain HTML or plain text.",
+            "nullable": true,
+            "example": "Wellcome, {{UserName}}"
+          },
+          "isHtml": {
+            "type": "boolean",
+            "description": "Indicates whether the body of the email is in HTML format.",
+            "nullable": true,
+            "example": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a data transfer object for updating an email template."
+      },
+      "UpdateTemplatePush": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique key of the push template in database.",
+            "format": "uuid",
+            "example": "3372BB82-7F0A-4DA8-B0C6-9AA05763C91A"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the push template.",
+            "nullable": true,
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the push.",
+            "nullable": true,
+            "example": "Welcome"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body of the push notification.",
+            "nullable": true,
+            "example": "Wellcome, {{UserName}}"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a data transfer object for updating a push template."
+      },
+      "UpdateTemplateSms": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique key of the sms template in database.",
+            "format": "uuid",
+            "example": "3372BB82-7F0A-4DA8-B0C6-9AA05763C91A"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Unique identifier of the sms template.",
+            "nullable": true,
+            "example": "otp"
+          },
+          "from": {
+            "type": "string",
+            "description": "Sender's sms identifier or number.",
+            "nullable": true,
+            "example": "FinBeat"
+          },
+          "text": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a data transfer object for updating an sms template."
+      }
+    },
+    "securitySchemes": {
+      "OAuth": {
+        "type": "oauth2",
+        "description": "OAuth Flow",
+        "flows": {
+          "implicit": {
+            "authorizationUrl": "http://localhost:8080/realms/Test/protocol/openid-connect/auth",
+            "scopes": {
+              "email": "email",
+              "profile": "profile"
+            }
+          },
+          "password": {
+            "tokenUrl": "http://localhost:8080/realms/Test/protocol/openid-connect/token",
+            "scopes": {
+              "email": "email",
+              "profile": "profile"
+            }
+          },
+          "clientCredentials": {
+            "tokenUrl": "http://localhost:8080/realms/Test/protocol/openid-connect/token",
+            "scopes": {
+              "email": "email",
+              "profile": "profile"
+            }
+          },
+          "authorizationCode": {
+            "authorizationUrl": "http://localhost:8080/realms/Test/protocol/openid-connect/auth",
+            "tokenUrl": "http://localhost:8080/realms/Test/protocol/openid-connect/token",
+            "scopes": {
+              "email": "email",
+              "profile": "profile"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth": []
+    }
+  ]
+}

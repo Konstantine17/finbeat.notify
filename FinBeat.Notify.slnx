@@ -1,0 +1,48 @@
+﻿<Solution>
+  <Folder Name="/.configs/">
+    <File Path="global.json" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Packages.props" />
+    <File Path="nuget.config" />
+    <File Path="Directory.Build.props" />
+    <File Path="Dockerfile" />
+    <File Path="Dockerfile.migration" />
+    <File Path=".dockerignore" />
+    <File Path="Dockerfile.etl" />
+    <File Path=".gitlab-ci.yml" />
+  </Folder>
+  <Folder Name="/.configs/helm/">
+    <File Path="helm/htz-k8s-dev-values.yml" />
+    <File Path="helm/htz-k8s-pks-tst-values.yml" />
+  </Folder>
+  <Folder Name="/.docs/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Aspire/">
+    <Project Path="Aspire\FinBeat.Notify.Aspire.AppHost.Kafka\FinBeat.Notify.Aspire.AppHost.Kafka.csproj" Type="C#" />
+    <Project Path="Aspire\FinBeat.Notify.Aspire.AppHost.RabbitMq\FinBeat.Notify.Aspire.AppHost.RabbitMq.csproj" Type="C#" />
+    <Project Path="Aspire\FinBeat.Notify.Aspire.Shared\FinBeat.Notify.Aspire.Shared.csproj" Type="C#" />
+  </Folder>
+  <Folder Name="/Src/">
+    <Project Path="Src\FinBeat.Notify.Application\FinBeat.Notify.Application.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Domain\FinBeat.Notify.Domain.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Infrastructure.Messaging.ETL\FinBeat.Notify.Infrastructure.Messaging.ETL.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Infrastructure\FinBeat.Notify.Infrastructure.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Persistence.MigrationService\FinBeat.Notify.Persistence.MigrationService.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Persistence.Migrations\FinBeat.Notify.Persistence.Migrations.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Persistence\FinBeat.Notify.Persistence.csproj" Type="C#" />
+    <Project Path="Src\FinBeat.Notify.Presentation.Api\FinBeat.Notify.Presentation.Api.csproj" Type="C#" />
+  </Folder>
+  <Folder Name="/Src/.configs/">
+    <File Path="Src\Directory.Build.props" />
+  </Folder>
+  <Folder Name="/Src/Packages/" />
+  <Folder Name="/Src/Packages/Utilities/">
+    <Project Path="Src\Utilities\Utilities.Db.Abstractions\Utilities.Db.Abstractions.csproj" Type="C#" />
+    <Project Path="Src\Utilities\Utilities.Db.Common\Utilities.Db.Common.csproj" Type="C#" />
+    <Project Path="Src\Utilities\Utilities.Db.EntityFrameworkCore.NpgSql\Utilities.Db.EntityFrameworkCore.NpgSql.csproj" Type="C#" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests\FinBeat.Notify.Presentation.ETL.Tests\FinBeat.Notify.Presentation.ETL.Tests.csproj" Type="C#" />
+  </Folder>
+</Solution>
